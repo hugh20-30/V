@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Message for Arcadia</title>
+    <style>
+        :root {
+            --bg-blue: #051622;
+            --light-blue: #87CEEB;
+            --daisy-white: #ffffff;
+            --daisy-center: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #0a2e4e 0%, #051622 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Background Flowers */
+        .garden { position: absolute; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .daisy { position: absolute; width: 30px; height: 30px; animation: sway 5s ease-in-out infinite; opacity: 0.6; }
+        .petal { position: absolute; background: var(--daisy-white); width: 6px; height: 18px; border-radius: 50%; left: 12px; transform-origin: bottom center; }
+        .center { position: absolute; background: var(--daisy-center); width: 10px; height: 10px; border-radius: 50%; top: 10px; left: 10px; z-index: 2; }
+        .p1 { transform: rotate(0deg); } .p2 { transform: rotate(45deg); } .p3 { transform: rotate(90deg); } .p4 { transform: rotate(135deg); }
+        .p5 { transform: rotate(180deg); } .p6 { transform: rotate(225deg); } .p7 { transform: rotate(270deg); } .p8 { transform: rotate(315deg); }
+       
+        @keyframes sway { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(5px, -10px); } }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 30, 60, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(135, 206, 235, 0.3);
+            text-align: center;
+            width: 85%;
+            max-width: 360px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        h1 { color: var(--light-blue); margin-top: 0; font-size: 1.6rem; }
+        #message { font-size: 1.1rem; line-height: 1.6; min-height: 120px; color: #f0f9ff; }
+
+        .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        button { padding: 12px 28px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; min-width: 110px; }
+       
+        .primary-btn { background: var(--light-blue); color: #051622; }
+        .secondary-btn { background: transparent; color: var(--light-blue); border: 1px solid var(--light-blue); }
+        button:active { transform: scale(0.95); }
+
+        #screen-main, #screen-success { display: none; }
+        .signature { margin-top: 20px; font-style: italic; color: var(--light-blue); opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <div class="garden" id="garden"></div>
+
+    <div class="card" id="card">
+        <div id="screen-gate">
+            <h1>Hi Arcadia... ✨</h1>
+            <p>Would you like to know what Hugh has to say?</p>
+            <div class="btn-container">
+                <button class="primary-btn" onclick="showMain()">Sure</button>
+                <button class="secondary-btn" onclick="kickOut()">Not really</button>
+            </div>
+        </div>
+
+        <div id="screen-main">
+            <h1>A little note...</h1>
+            <p id="message"></p>
+            <div class="btn-container">
+                <button class="primary-btn" onclick="accepted()">Yes!</button>
+                <button class="secondary-btn" onclick="kickOut()">No</button>
+            </div>
+        </div>
+       
+        <div id="screen-success">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">🌼</h1>
+            <h2>Awesome!</h2>
+            <p>I already have an Alani and some Skittles ready for you.</p>
+            <p class="signature">- Hugh</p>
+        </div>
+    </div>
+
+    <script>
+        // Populate Background Flowers
+        const garden = document.getElementById('garden');
+        for (let i = 0; i < 18; i++) {
+            const daisy = document.createElement('div');
+            daisy.className = 'daisy';
+            daisy.style.left = Math.random() * 90 + 'vw';
+            daisy.style.top = Math.random() * 90 + 'vh';
+            daisy.innerHTML = `<div class="center"></div><div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div><div class="petal p7"></div><div class="petal p8"></div>`;
+            garden.appendChild(daisy);
+        }
+
+        function showMain() {
+            document.getElementById('screen-gate').style.display = 'none';
+            document.getElementById('screen-main').style.display = 'block';
+            typeWriter();
+        }
+
+        function kickOut() { window.location.href = "https://www.google.com"; }
+
+        const text = "I'm not always the best with words, and I know I'm a kinda retard person, I am good with coding so this is what I made... will you be my Valentine?";
+        let charIndex = 0;
+        function typeWriter() {
+            if (charIndex < text.length) {
+                document.getElementById("message").innerHTML += text.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        function accepted() {
+            document.getElementById('screen-main').style.display = 'none';
+            document.getElementById('screen-success').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
+
